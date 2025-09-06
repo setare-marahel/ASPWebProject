@@ -1,0 +1,294 @@
+﻿:root {
+    /* Primary Colors - Softer Black Shades */
+    --primary-black: #2c2c2c;
+    --soft-black: #3a3a3a;
+    --lighter-black: #4a4a4a;
+    --dark-gray: #5a5a5a;
+    /* Accent Colors - Muted Red Shades */
+    --primary-red: #d64550;
+    --soft-red: #e85d6a;
+    --dark-red: #b83b45;
+    /* Text Colors - Softer Whites */
+    --text-light: #f0f0f0;
+    --text-muted: #b8b8b8;
+    --text-dark: #2a2a2a;
+    /* Background Colors - Warmer Dark Shades */
+    --bg-dark: #1e1e1e;
+    --bg-card: #2a2a2a;
+    --bg-hover: #333333;
+    /* Status Colors - Muted Versions */
+    --success: #2e8b57;
+    --warning: #daa520;
+    --danger: #cd5c5c;
+    --info: #4682b4;
+}
+
+/* Base Styles */
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+}
+
+/* Navbar */
+.navbar {
+    background-color: var(--primary-black) !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.navbar-brand {
+    color: var(--text-light) !important;
+}
+
+.nav-link {
+    color: var(--text-muted) !important;
+}
+
+    .nav-link:hover {
+        color: var(--soft-red) !important;
+    }
+
+/* Cards */
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--dark-gray);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+    .card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        transition: all 0.3s ease;
+    }
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--primary-red);
+    border-color: var(--primary-red);
+}
+
+    .btn-primary:hover {
+        background-color: var(--dark-red);
+        border-color: var(--dark-red);
+    }
+
+.btn-outline-primary {
+    color: var(--primary-red);
+    border-color: var(--primary-red);
+}
+
+    .btn-outline-primary:hover {
+        background-color: var(--primary-red);
+        border-color: var(--primary-red);
+    }
+
+/* Forms */
+.form-control {
+    background-color: var(--soft-black);
+    border-color: var(--dark-gray);
+    color: var(--text-light);
+}
+
+    .form-control:focus {
+        background-color: var(--lighter-black);
+        border-color: var(--primary-red);
+        color: var(--text-light);
+        box-shadow: 0 0 0 0.2rem rgba(214, 69, 80, 0.25);
+    }
+
+/* Badges */
+.badge {
+    font-weight: 500;
+}
+
+    .badge.bg-pending {
+        background-color: var(--warning) !important;
+        color: var(--text-dark);
+    }
+
+    .badge.bg-approved {
+        background-color: var(--success) !important;
+    }
+
+    .badge.bg-rejected {
+        background-color: var(--danger) !important;
+    }
+
+/* Alerts */
+.alert {
+    border: none;
+    border-radius: 8px;
+}
+
+.alert-success {
+    background-color: rgba(46, 139, 87, 0.1);
+    color: var(--success);
+}
+
+.alert-danger {
+    background-color: rgba(205, 92, 92, 0.1);
+    color: var(--danger);
+}
+
+.alert-warning {
+    background-color: rgba(218, 165, 32, 0.1);
+    color: var(--warning);
+}
+
+/* Pagination */
+.pagination .page-link {
+    background-color: var(--bg-card);
+    border-color: var(--dark-gray);
+    color: var(--text-light);
+}
+
+    .pagination .page-link:hover {
+        background-color: var(--bg-hover);
+        border-color: var(--primary-red);
+        color: var(--soft-red);
+    }
+
+.pagination .active .page-link {
+    background-color: var(--primary-red);
+    border-color: var(--primary-red);
+}
+
+/* Tables */
+.table {
+    color: var(--text-light);
+}
+
+    .table thead th {
+        background-color: var(--soft-black);
+        border-color: var(--dark-gray);
+    }
+
+    .table td {
+        border-color: var(--dark-gray);
+    }
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--dark-gray);
+    border-radius: 4px;
+}
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: var(--primary-red);
+    }
+
+/* Links */
+a {
+    color: var(--soft-red);
+}
+
+    a:hover {
+        color: var(--primary-red);
+    }
+
+/* Text Colors */
+.text-muted {
+    color: var(--text-muted) !important;
+}
+
+/* Footer */
+footer {
+    background-color: var(--primary-black);
+    color: var(--text-muted);
+    border-top: 1px solid var(--dark-gray);
+}
+
+/* Custom Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.3s ease-in;
+}
+
+/* Job Cards Specific Styles */
+.job-card {
+    transition: all 0.3s ease;
+}
+
+    .job-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .job-card .card-title {
+        color: var(--text-light);
+    }
+
+    .job-card .card-subtitle {
+        color: var(--text-muted);
+    }
+
+/* Application Status Badges */
+.status-badge {
+    padding: 0.5em 1em;
+    border-radius: 20px;
+    font-weight: 500;
+}
+
+/* Form Select */
+.form-select {
+    background-color: var(--soft-black);
+    border-color: var(--dark-gray);
+    color: var(--text-light);
+}
+
+    .form-select:focus {
+        background-color: var(--lighter-black);
+        border-color: var(--primary-red);
+        box-shadow: 0 0 0 0.2rem rgba(214, 69, 80, 0.25);
+    }
+
+/* Modal */
+.modal-content {
+    background-color: var(--bg-card);
+    border: 1px solid var(--dark-gray);
+}
+
+.modal-header {
+    border-bottom-color: var(--dark-gray);
+}
+
+.modal-footer {
+    border-top-color: var(--dark-gray);
+}
+
+/* Dropdown Menu */
+.dropdown-menu {
+    background-color: var(--bg-card);
+    border-color: var(--dark-gray);
+}
+
+.dropdown-item {
+    color: var(--text-light);
+}
+
+    .dropdown-item:hover {
+        background-color: var(--bg-hover);
+        color: var(--soft-red);
+    }
+
+/* Custom Focus Styles */
+*:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--primary-red);
+}

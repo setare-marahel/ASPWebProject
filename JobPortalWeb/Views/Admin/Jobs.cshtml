@@ -1,0 +1,303 @@
+﻿@model IEnumerable<JobPortalWeb.Models.Job>
+
+@{
+    Layout = null;
+    ViewData["Title"] = "Job Management - Admin Panel";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #10b981;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --border: #e2e8f0;
+            --warning: #f59e0b;
+            --success: #10b981;
+            --danger: #ef4444;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f1f5f9;
+            color: #334155;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header */
+        .admin-header {
+            background: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .admin-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-brand {
+            font-weight: 800;
+            color: var(--primary);
+            font-size: 1.5rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .admin-brand i {
+            margin-right: 0.5rem;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* Stats Cards */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .stat-card h5 {
+            font-size: 1rem;
+            color: var(--gray);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card h3 {
+            font-size: 2rem;
+            color: var(--dark);
+            font-weight: 800;
+        }
+
+        .stat-total { border-top: 4px solid var(--primary); }
+        .stat-approved { border-top: 4px solid var(--success); }
+        .stat-pending { border-top: 4px solid var(--warning); }
+
+        /* Filter Section */
+        .filter-section {
+            background: white;
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-label { font-weight: 600; color: var(--dark); }
+
+        .form-select, .form-control {
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-select:focus, .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.5rem 1.25rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.15); }
+        .btn-success { background: var(--success); color: white; }
+        .btn-warning { background: var(--warning); color: white; }
+        .btn-secondary { background: var(--gray); color: white; }
+        .btn-danger { background: var(--danger); color: white; }
+
+        .btn-sm { padding: 0.35rem 0.75rem; font-size: 0.875rem; }
+
+        /* Table */
+        .table-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .table th {
+            background-color: #f8fafc;
+            padding: 1rem;
+            font-weight: 600;
+            color: var(--dark);
+            border-bottom: 2px solid var(--border);
+        }
+
+        .table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle;
+        }
+
+        .table tr:last-child td { border-bottom: none; }
+
+        .table tr:hover { background-color: #f8fafc; }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 0.35rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .bg-success { background-color: rgba(16,185,129,0.15); color:#065f46; }
+        .bg-warning { background-color: rgba(245,158,11,0.15); color:#b45309; }
+        .bg-secondary { background-color: rgba(100,116,139,0.15); color:#334155; }
+        .bg-danger { background-color: rgba(239,68,68,0.15); color:#b91c1c; }
+
+        .d-flex { display: flex; }
+        .gap-1 { gap: 0.5rem; }
+        .justify-content-around { justify-content: space-around; }
+        .text-center { text-align: center; }
+
+        @@media (max-width: 992px) { .table-container { overflow-x:auto; } }
+    </style>
+</head>
+<body>
+    <header class="admin-header">
+        <div class="container">
+            <nav class="admin-nav">
+                <a href="/" class="admin-brand"><i class="fas fa-briefcase"></i> JobPortalWeb - Admin Panel</a>
+                <div class="admin-actions">
+                    
+                    <form method="post" action="/Home/Index">
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-sign-out-alt"></i> Home</button>
+                    </form>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container admin-content">
+        <h1 class="page-title">Job Management</h1>
+
+        <!-- Stats -->
+        <div class="stats-container">
+            <div class="stat-card stat-total"><h5>Total Jobs</h5><h3>@ViewBag.TotalJobs</h3></div>
+            <div class="stat-card stat-approved"><h5>Approved</h5><h3>@ViewBag.ApprovedJobs</h3></div>
+            <div class="stat-card stat-pending"><h5>Pending</h5><h3>@ViewBag.PendingJobs</h3></div>
+        </div>
+
+        <!-- Filter -->
+        <div class="filter-section">
+            <span class="filter-label">Filter by approval:</span>
+            <form method="get" class="d-flex gap-1 flex-wrap">
+                <select name="approved" class="form-select">
+                    <option value="">All</option>
+                    <option value="true" selected="@(Context.Request.Query["approved"]=="true")">Approved</option>
+                    <option value="false" selected="@(Context.Request.Query["approved"]=="false")">Rejected</option>
+                </select>
+                <input type="text" name="q" value="@Context.Request.Query["q"]" class="form-control" placeholder="Search by title, description, employer..." />
+                <button type="submit" class="btn btn-primary">Apply Filter</button>
+            </form>
+        </div>
+
+        <!-- Jobs Table -->
+        <div class="table-container">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Employer</th>
+                        <th>Location</th>
+                        <th>Created At</th>
+                        <th>Status</th>
+                        <th>Approval</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var job in Model)
+                    {
+                        <tr>
+                            <td>@job.Title</td>
+                            <td>@job.Employer?.Email</td>
+                            <td>@job.Location</td>
+                            <td>@job.CreatedAt.ToLocalTime().ToString("yyyy/MM/dd HH:mm")</td>
+                            <td>
+                                <span class="badge @(job.IsActive?"bg-success":"bg-secondary")">
+                                    @(job.IsActive ? "Active" : "Inactive")
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge @(job.IsApproved?"bg-success":"bg-danger")">
+                                    @(job.IsApproved ? "Approved" : "Rejected")
+                                </span>
+                            </td>
+                            <td class="d-flex gap-1">
+                                
+                                <form asp-action="ApproveJob" method="post"><input type="hidden" name="id" value="@job.Id" /><button type="submit" class="btn btn-sm btn-success">✔ Approve</button></form>
+                                <form asp-action="RejectJob" method="post"><input type="hidden" name="id" value="@job.Id" /><button type="submit" class="btn btn-sm btn-warning">✖ Reject</button></form>
+                                <form asp-action="ToggleActive" method="post"><input type="hidden" name="id" value="@job.Id" /><button type="submit" class="btn btn-sm btn-secondary">@((job.IsActive)?"Deactivate":"Activate")</button></form>
+                                <form asp-action="DeleteJob" method="post" onsubmit="return confirm('Are you sure?');"><input type="hidden" name="id" value="@job.Id" /><button type="submit" class="btn btn-sm btn-danger">🗑 Delete</button></form>
+                                <form asp-controller="Job" asp-action="Edit" method="get"><input type="hidden" name="id" value="@job.Id" /><button type="submit" class="btn btn-sm btn-success">Edit</button></form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

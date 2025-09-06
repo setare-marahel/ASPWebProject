@@ -1,0 +1,354 @@
+﻿@using JobPortalWeb.Areas.Identity.Data
+@model IEnumerable<JobPortalWeb.Models.Job>
+@inject Microsoft.AspNetCore.Identity.UserManager<ApplicationUser> UserManager
+
+@{
+    ViewData["Title"] = "Smart Job Portal";
+    ApplicationUser? me = null;
+    if (User?.Identity?.IsAuthenticated ?? false)
+    {
+        me = await UserManager.GetUserAsync(User);
+    }
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(37, 99, 235, 0.9), rgba(37, 99, 235, 0.8));
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: #10b981;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        /* Search Section */
+        .search-section {
+            padding: 3rem 0;
+            background: #ffffff;
+        }
+
+        .search-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+            .search-form input {
+                padding: 0.8rem;
+                border: 1px solid #ddd;
+                border-radius: 8px;
+                font-size: 1rem;
+            }
+
+            .search-form button {
+                padding: 0.8rem;
+                background: #2563eb;
+                color: white;
+                border: none;
+                border-radius: 8px;
+                font-weight: 600;
+            }
+
+                .search-form button:hover {
+                    background: #1d4ed8;
+                }
+        /* Features Section */
+        .features {
+            padding: 4rem 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            color: #1e293b;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: #2563eb;
+            margin-bottom: 1rem;
+        }
+        /* Jobs Section */
+        .jobs {
+            padding: 4rem 0;
+            background: #f1f5f9;
+        }
+
+        .jobs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
+            gap: 2rem;
+        }
+
+        .job-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .job-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .job-title {
+            font-size: 1.3rem;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        .job-type {
+            display: inline-block;
+            background: #dcfce7;
+            color: #166534;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .job-details {
+            padding: 1.5rem;
+        }
+
+        .job-salary {
+            font-size: 1.1rem;
+            color: #2563eb;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .job-location {
+            display: flex;
+            align-items: center;
+            color: #64748b;
+            margin-bottom: 1.5rem;
+        }
+
+            .job-location i {
+                margin-right: 0.5rem;
+            }
+
+        .job-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background: #2563eb;
+            color: white;
+            padding: 0.7rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Welcome to Smart Job Portal</h1>
+                <p>Search jobs, apply easily, and manage your applications — all in one place.</p>
+                <div class="hero-buttons">
+                    @if (!(User?.Identity?.IsAuthenticated ?? false))
+                    {
+                        <a asp-controller="Account" asp-action="Login" class="btn btn-secondary">Login</a>
+                        <a asp-controller="Account" asp-action="Register" class="btn btn-primary">Register</a>
+                    }
+                    else
+                    {
+                       @*<form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="btn btn-secondary">Logout</button>
+                        </form>*@
+
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a asp-controller="Admin" asp-action="Applications" class="btn btn-primary">Request Management</a>
+                        }
+
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a asp-controller="Admin" asp-action="Users" class="btn btn-primary">User management</a>
+                        }
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a asp-controller="Admin" asp-action="Jobs" class="btn btn-primary">Manage Ads </a>
+                        }
+                        @if (me?.IsEmployer == true)
+                        {
+                            <a asp-controller="EmployerProfile" asp-action="Edit" class="btn btn-primary">
+                                Complete the profile
+                            </a>
+                            <a asp-controller="Job" asp-action="CreateJob" class="btn btn-primary">Post a Job</a>
+
+                            <a asp-controller="Application" asp-action="EmployerApplications" class="btn btn-primary">Requests Dashboard</a>
+
+                            <a asp-controller="Job" asp-action="Index" class="btn btn-primary">Manage Ads</a>
+
+                            
+                        }
+                        @if (me?.IsSeeker == true)
+                        {
+                            <a asp-controller="Application" asp-action="MyApplications" class="btn btn-primary">My Applications</a>
+                            <a asp-controller="SeekerProfile" asp-action="Edit" class="btn btn-primary">
+                                Complete the profile
+                            </a>
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="container">
+            <form asp-controller="Home" asp-action="Index" method="get" class="search-form">
+                <input type="text" name="title" value="@Context.Request.Query["title"]" placeholder="Job Title e.g. Backend Developer">
+                <input type="text" name="location" value="@Context.Request.Query["location"]" placeholder="Location e.g. New York">
+                <button type="submit">Search</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose Smart Job Portal?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-brain"></i></div>
+                    <h3>Smart Job Matching</h3>
+                    <p>Our platform recommends jobs that perfectly match your skills and experience.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-building"></i></div>
+                    <h3>Top Employers</h3>
+                    <p>Connect with leading companies looking for talented individuals like you.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-paper-plane"></i></div>
+                    <h3>Easy Applications</h3>
+                    <p>Apply with just a few clicks and track your application status in real-time.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Jobs Section -->
+    <section class="jobs">
+        <div class="container">
+            <h2 class="section-title">Latest Job Listings</h2>
+            <div class="jobs-grid">
+                @if (Model != null && Model.Any())
+                {
+                    @foreach (var job in Model)
+                    {
+                        <div class="job-card">
+                            <div class="job-header">
+                                <h3 class="job-title">@job.Title</h3>
+                                <span class="job-type">@job.JobType</span>
+                            </div>
+                            <div class="job-details">
+                                <div class="job-salary">@($"{job.SalaryMin?.ToString("N0")} - {job.SalaryMax?.ToString("N0")}")</div>
+                                <div class="job-location"><i class="fas fa-map-marker-alt"></i>@job.Location</div>
+                                <a asp-controller="Home" asp-action="JobDetails" asp-route-id="@job.Id" class="job-btn">Details</a>
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <p>No active job postings found.</p>
+                }
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

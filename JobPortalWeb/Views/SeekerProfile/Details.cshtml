@@ -1,0 +1,300 @@
+﻿@model JobPortalWeb.ViewModels.SeekerProfileViewModel
+@{
+    Layout = null;
+}
+@{
+    ViewData["Title"] = "Job Seeker Profile";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Header Section */
+        .profile-header {
+            background: linear-gradient(rgba(37, 99, 235, 0.9), rgba(37, 99, 235, 0.8));
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+            .profile-header h1 {
+                font-size: 2.5rem;
+                margin-bottom: 1rem;
+                font-weight: 800;
+            }
+
+            .profile-header p {
+                font-size: 1.2rem;
+                opacity: 0.9;
+            }
+
+        /* Main Content */
+        .profile-content {
+            padding: 3rem 0;
+            background: white;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            border: 1px solid #e2e8f0;
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: white;
+            padding: 2rem 2.5rem;
+            border-bottom: none;
+        }
+
+        .card-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-body {
+            padding: 2.5rem;
+        }
+
+        .profile-item {
+            display: flex;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: #f8fafc;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            align-items: flex-start;
+        }
+
+        .profile-label {
+            flex: 0 0 200px;
+            font-weight: 700;
+            color: #374151;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .profile-value {
+            flex: 1;
+            color: #1e293b;
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-left: 2rem;
+        }
+
+        .no-data {
+            color: #9ca3af;
+            font-style: italic;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .profile-icon {
+            color: #2563eb;
+            font-size: 1.1rem;
+        }
+
+        .card-footer {
+            padding: 2rem 2.5rem;
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            font-size: 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary {
+            background: #6b7280;
+            color: white;
+        }
+
+            .btn-secondary:hover {
+                background: #4b5563;
+                transform: translateY(-2px);
+                box-shadow: 0 4px 8px rgba(107, 114, 128, 0.3);
+                color: white;
+                text-decoration: none;
+            }
+
+        .education-section,
+        .experience-section {
+            background: #f1f5f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #2563eb;
+            line-height: 1.8;
+        }
+
+        .section-highlight {
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            border: 1px solid #0ea5e9;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Profile Header Section -->
+    <section class="profile-header">
+        <div class="container">
+            <h1><i class="fas fa-user-circle"></i> Job Seeker Profile</h1>
+            <p>Professional profile overview</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="profile-content">
+        <div class="container">
+            <div class="profile-card">
+                <div class="card-header">
+                    <h2 class="card-title">
+                        <i class="fas fa-id-card"></i>
+                        @Model.FullName's Profile
+                    </h2>
+                </div>
+
+                <div class="card-body">
+                    <div class="profile-item">
+                        <div class="profile-label">
+                            <i class="fas fa-user profile-icon"></i>
+                            Full Name:
+                        </div>
+                        <div class="profile-value">
+                            @Model.FullName
+                        </div>
+                    </div>
+
+                    <div class="profile-item">
+                        <div class="profile-label">
+                            <i class="fas fa-envelope profile-icon"></i>
+                            Email:
+                        </div>
+                        <div class="profile-value">
+                            @Model.Email
+                        </div>
+                    </div>
+
+                    <div class="profile-item section-highlight">
+                        <div class="profile-label">
+                            <i class="fas fa-graduation-cap profile-icon"></i>
+                            Education:
+                        </div>
+                        <div class="profile-value">
+                            @if (!string.IsNullOrEmpty(Model.Education))
+                            {
+                                <div class="education-section">
+                                    @Model.Education
+                                </div>
+                            }
+                            else
+                            {
+                                <span class="no-data">No education information provided</span>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="profile-item section-highlight">
+                        <div class="profile-label">
+                            <i class="fas fa-briefcase profile-icon"></i>
+                            Experience:
+                        </div>
+                        <div class="profile-value">
+                            @if (!string.IsNullOrEmpty(Model.Experience))
+                            {
+                                <div class="experience-section">
+                                    @Model.Experience
+                                </div>
+                            }
+                            else
+                            {
+                                <span class="no-data">No work experience provided</span>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="profile-item">
+                        <div class="profile-label">
+                            <i class="fas fa-tools profile-icon"></i>
+                            Skills:
+                        </div>
+                        <div class="profile-value">
+                            @if (!string.IsNullOrEmpty(Model.Skills))
+                            {
+                                <div class="skills-list">
+                                    @foreach (var skill in Model.Skills.Split(','))
+                                    {
+                                        <span class="skill-tag">@skill.Trim()</span>
+                                    }
+                                </div>
+                            }
+                            else
+                            {
+                                <span class="no-data">No skills listed</span>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-footer">
+                    <a asp-action="Index" asp-controller="Home" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i>
+                        Back to Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

@@ -1,0 +1,83 @@
+﻿@model JobPortalWeb.ViewModels.CreateJobViewModel
+
+@{
+    Layout = "~/Views/Shared/_MainLayout.cshtml";
+    ViewData["Title"] = "Create New Job";
+}
+
+<div class="container-card">
+    <div class="header-title">Create New Job</div>
+
+    <!-- Messages -->
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    <form asp-action="CreateJob" method="post">
+        <div class="form-group mb-3">
+            <label asp-for="Title" class="form-label"></label>
+            <input asp-for="Title" class="form-control" placeholder="Job Title" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+
+        <div class="form-group mb-3">
+            <label asp-for="Description" class="form-label"></label>
+            <textarea asp-for="Description" class="form-control" rows="5" placeholder="Job Description"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <div class="form-group mb-3">
+            <label asp-for="Location" class="form-label"></label>
+            <input asp-for="Location" class="form-control" placeholder="Location" />
+            <span asp-validation-for="Location" class="text-danger"></span>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col">
+                <label asp-for="SalaryMin" class="form-label"></label>
+                <input asp-for="SalaryMin" class="form-control" placeholder="Minimum Salary" />
+                <span asp-validation-for="SalaryMin" class="text-danger"></span>
+            </div>
+            <div class="col">
+                <label asp-for="SalaryMax" class="form-label"></label>
+                <input asp-for="SalaryMax" class="form-control" placeholder="Maximum Salary" />
+                <span asp-validation-for="SalaryMax" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="form-group mb-3">
+            <label asp-for="JobType" class="form-label"></label>
+            <select asp-for="JobType" class="form-select">
+                <option value="">Select Job Type</option>
+                <option value="full_time">Full Time</option>
+                <option value="part_time">Part Time</option>
+                <option value="contract">Contract</option>
+            </select>
+            <span asp-validation-for="JobType" class="text-danger"></span>
+        </div>
+
+        <div class="form-group mb-3">
+            <label asp-for="ExperienceLevel" class="form-label"></label>
+            <select asp-for="ExperienceLevel" class="form-select">
+                <option value="">Select Experience Level</option>
+                <option value="entry">Entry</option>
+                <option value="mid">Mid</option>
+                <option value="senior">Senior</option>
+            </select>
+            <span asp-validation-for="ExperienceLevel" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Post Job</button>
+        <a asp-action="Index" class="btn btn-secondary">Back</a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

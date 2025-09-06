@@ -1,0 +1,414 @@
+﻿@model JobPortalWeb.Models.Job
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<JobPortalWeb.Areas.Identity.Data.ApplicationUser> UserManager
+@{
+    ViewData["Title"] = "Job Details";
+    var me = User?.Identity?.IsAuthenticated == true ? await UserManager.GetUserAsync(User) : null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header Section */
+        .job-header {
+            background: linear-gradient(rgba(37, 99, 235, 0.9), rgba(37, 99, 235, 0.8));
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+            .job-header h1 {
+                font-size: 2.5rem;
+                margin-bottom: 1rem;
+                font-weight: 800;
+            }
+
+            .job-header .employer-info {
+                font-size: 1.2rem;
+                opacity: 0.9;
+                margin-bottom: 1rem;
+            }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .status-active {
+            background: #10b981;
+            color: white;
+        }
+
+        .status-inactive {
+            background: #ef4444;
+            color: white;
+        }
+
+        /* Main Content */
+        .job-content {
+            padding: 3rem 0;
+            background: white;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .job-details-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .job-info-card {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 2rem;
+            border: 1px solid #e2e8f0;
+            height: fit-content;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: #1e293b;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .info-icon {
+            font-size: 1.2rem;
+            color: #2563eb;
+            margin-right: 1rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        .info-content {
+            flex: 1;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .info-value {
+            color: #1e293b;
+            font-size: 1rem;
+        }
+
+        .salary-value {
+            color: #2563eb;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .description {
+            background: #f8fafc;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 0.8rem 2rem;
+            font-size: 1rem;
+            border-radius: 8px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+
+            .btn-primary:hover {
+                background: #1d4ed8;
+                transform: translateY(-2px);
+                box-shadow: 0 4px 8px rgba(37, 99, 235, 0.3);
+            }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #2563eb;
+            color: #2563eb;
+        }
+
+            .btn-outline:hover {
+                background: #2563eb;
+                color: white;
+            }
+
+        /* Application Form */
+        .application-section {
+            padding: 2rem 0;
+            background: #f1f5f9;
+        }
+
+        .application-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+            .form-control:focus {
+                outline: none;
+                border-color: #2563eb;
+                box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            }
+
+        /* Alerts */
+        .alert {
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .alert-success {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+
+        .alert-danger {
+            background: #fee2e2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Job Header Section -->
+    <section class="job-header">
+        <div class="container">
+            <h1>@Model.Title</h1>
+            <div class="employer-info">
+                <i class="fas fa-building"></i> @Model.Employer.UserName
+            </div>
+            @if (Model.IsActive)
+            {
+                <span class="status-badge status-active">
+                    <i class="fas fa-check-circle"></i> Active
+                </span>
+            }
+            else
+            {
+                <span class="status-badge status-inactive">
+                    <i class="fas fa-times-circle"></i> Inactive
+                </span>
+            }
+        </div>
+    </section>
+
+    <!-- Messages -->
+    @if (TempData["Success"] != null)
+    {
+        <div class="container" style="padding-top: 2rem;">
+            <div class="alert alert-success">
+                <i class="fas fa-check-circle"></i> @TempData["Success"]
+            </div>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="container" style="padding-top: 2rem;">
+            <div class="alert alert-danger">
+                <i class="fas fa-exclamation-circle"></i> @TempData["Error"]
+            </div>
+        </div>
+    }
+
+    <!-- Main Content -->
+    <section class="job-content">
+        <div class="container">
+            <div class="content-grid">
+                <!-- Job Details -->
+                <div>
+                    <div class="job-details-card">
+                        <h2 class="section-title">
+                            <i class="fas fa-info-circle"></i> Job Description
+                        </h2>
+                        <div class="description">
+                            @Model.Description
+                        </div>
+
+                        <a asp-controller="EmployerProfile"
+                           asp-action="Details"
+                           asp-route-userId="@Model.EmployerId"
+                           class="btn btn-outline">
+                            <i class="fas fa-user"></i> View Employer Profile
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Job Info -->
+                <div>
+                    <div class="job-info-card">
+                        <h3 class="section-title">Job Information</h3>
+
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="info-content">
+                                <div class="info-label">Location</div>
+                                <div class="info-value">@Model.Location</div>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <div class="info-content">
+                                <div class="info-label">Salary Range</div>
+                                <div class="info-value salary-value">
+                                    $@($"{Model.SalaryMin?.ToString("N0")} - {Model.SalaryMax?.ToString("N0")}")
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-briefcase"></i>
+                            </div>
+                            <div class="info-content">
+                                <div class="info-label">Job Type</div>
+                                <div class="info-value">@Model.JobType</div>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="info-content">
+                                <div class="info-label">Experience Level</div>
+                                <div class="info-value">@Model.ExperienceLevel</div>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <i class="fas fa-calendar"></i>
+                            </div>
+                            <div class="info-content">
+                                <div class="info-label">Posted Date</div>
+                                <div class="info-value">@Model.CreatedAt.ToLocalTime().ToString("yyyy/MM/dd")</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Application Form -->
+    @if (me != null && me.IsSeeker == true && Model.IsActive)
+    {
+        <section class="application-section">
+            <div class="container">
+                <div class="application-card">
+                    <h3 class="section-title">
+                        <i class="fas fa-paper-plane"></i> Apply for this Job
+                    </h3>
+                    <form asp-controller="Application" asp-action="Apply" method="post" enctype="multipart/form-data">
+                        <input type="hidden" name="JobId" value="@Model.Id" />
+                        <div class="form-group">
+                            <label for="resumeFile" class="form-label">
+                                <i class="fas fa-file-pdf"></i> Resume File
+                            </label>
+                            <input type="file" name="ResumeFile" class="form-control" required accept=".pdf,.doc,.docx" />
+                            <small style="color: #64748b; margin-top: 0.5rem; display: block;">
+                                Accepted formats: PDF, Word (Max 5MB)
+                            </small>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i> Submit Application
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    }
+
+</body>
+</html>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
